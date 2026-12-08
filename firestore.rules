@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// Reglas de Cloud Firestore para VisorAR.
+// Cada usuario solo puede leer y escribir dentro de users/{su uid}, y los campos deben tener el tipo correcto.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esDueno(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function texto(v, max) {
+      return v is string && v.size() > 0 && v.size() <= max;
+    }
+    function cm(v) {
+      return v is number && v >= 1 && v <= 10000;
+    }
+    function perfilValido(d) {
+      return d.keys().hasOnly(['nombre', 'correo', 'proveedor', 'consentimiento', 'creadoEn'])
+        && texto(d.nombre, 60)
+        && texto(d.correo, 100)
+        && d.proveedor in ['correo', 'google']
+        && d.consentimiento is map
+        && d.consentimiento.versionAviso is string
+        && d.consentimiento.aceptadoEn is string
+        && d.consentimiento.finalidadesSecundarias is bool
+        && d.creadoEn is string;
+    }
+    function medicionValida(d) {
+      return d.keys().hasOnly(['nombre', 'distanciaCm', 'origen', 'nota', 'creadaEn', 'actualizadaEn'])
+        && texto(d.nombre, 50)
+        && cm(d.distanciaCm)
+        && d.origen in ['ar', 'manual']
+        && d.nota is string && d.nota.size() <= 200
+        && d.creadaEn is string
+        && d.actualizadaEn is string;
+    }
+    function espacioValido(d) {
+      return d.keys().hasOnly(['nombre', 'anchoCm', 'largoCm', 'altoCm', 'cajas', 'creadoEn', 'actualizadoEn'])
+        && texto(d.nombre, 50)
+        && cm(d.anchoCm) && cm(d.largoCm) && cm(d.altoCm)
+        && d.cajas is list && d.cajas.size() <= 50
+        && d.creadoEn is string
+        && d.actualizadoEn is string;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if esDueno(uid);
+      allow create, update: if esDueno(uid) && perfilValido(request.resource.data);
+
+      match /mediciones/{id} {
+        allow read, delete: if esDueno(uid);
+        allow create, update: if esDueno(uid) && medicionValida(request.resource.data);
+      }
+      match /espacios/{id} {
+        allow read, delete: if esDueno(uid);
+        allow create, update: if esDueno(uid) && espacioValido(request.resource.data);
+      }
+    }
+  }
+}

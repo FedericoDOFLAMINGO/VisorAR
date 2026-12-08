@@ -1,0 +1,26 @@
+:root {
+  --ion-color-primary: #0e7c86;
+  --ion-color-primary-rgb: 14, 124, 134;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0c6d76;
+  --ion-color-primary-tint: #268993;
+
+  --ion-color-danger: #c62f3b;
+  --ion-color-danger-rgb: 198, 47, 59;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ae2933;
+  --ion-color-danger-tint: #cc4650;
+
+  --ion-background-color: #eef3f5;
+  --ion-text-color: #14262f;
+  --ion-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --visor-ink: #0b3a4a;
+  --visor-ink-2: #08303d;
+  --visor-amber: #f5b301;
+  --visor-muted: #5a6f79;
+  --visor-line: #d5e0e5;
+  --visor-ok: #1b8a5a;
+}

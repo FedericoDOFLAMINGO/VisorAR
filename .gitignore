@@ -29,3 +29,7 @@ yarn-error.log*
 
 # Optional eslint cache
 .eslintcache
+
+# Configuración de Firebase (cada quien usa la suya)
+.env
+android/app/google-services.json
